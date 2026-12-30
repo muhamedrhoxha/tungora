@@ -12,3 +12,4 @@ ios/
 *.p8
 *.p12
 *.keystore
+/local/
