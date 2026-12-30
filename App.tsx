@@ -39,7 +39,7 @@ export default function App() {
   return (
     <SafeAreaProvider>
       <LangContext.Provider value={lang}>
-        <StatusBar style="auto" />
+        <StatusBar style="dark" />
         {cards === null ? null
           : place.at === 'make' ? <Make onBack={home} onFilled={(start, check) => setPlace({ at: 'edit', start, photo: '', check })} />
           : place.at === 'edit' ? <Edit start={place.start} startPhoto={place.photo} check={place.check} online={!!cards.find((c) => c.uid === place.uid)?.id} onBack={() => setPlace(place.uid ? { at: 'show', uid: place.uid } : { at: 'home' })} onSave={saved} />
@@ -58,12 +58,12 @@ function Home({ cards, go }: { cards: MyCard[]; go: (p: Place) => void }) {
     <Screen title={cards.length ? t.myCards : t.tagline} right={settings}>
       {!cards.length && <T muted>{t.intro}</T>}
       {cards.map((m) => (
-        <Pressable key={m.uid} accessibilityRole="button" onPress={() => go({ at: 'show', uid: m.uid })} style={({ pressed }) => ({ backgroundColor: '#0F0E16', borderWidth: 1, borderColor: c.line, borderRadius: 18, padding: 20, gap: 16, flexDirection: 'row', alignItems: 'center', opacity: pressed ? 0.8 : 1 })}>
+        <Pressable key={m.uid} accessibilityRole="button" onPress={() => go({ at: 'show', uid: m.uid })} style={({ pressed }) => ({ backgroundColor: '#E4DDF9', borderRadius: 18, padding: 20, gap: 16, flexDirection: 'row', alignItems: 'center', opacity: pressed ? 0.8 : 1 })}>
           {!!m.photo && <Image accessible={false} source={{ uri: `data:image/jpeg;base64,${m.photo}` }} style={{ width: 64, height: 64, borderRadius: 12 }} />}
           <View style={{ flex: 1, gap: 2 }}>
-            <T kind="h2" color="#F4F4F5" accessibilityRole="text">{cardName(m.card)}</T>
-            {!!m.card.title && <T kind="small" color="#C4C4CA">{m.card.title}</T>}{!!fullName(m.card) && !!m.card.company && <T kind="small" color="#C4C4CA">{m.card.company}</T>}
-            <T kind="small" color="#B4A0F5" style={{ marginTop: 6 }}>{m.waiting ? t.waiting : m.id ? t.online : t.onPhone}</T>
+            <T kind="h2" accessibilityRole="text">{cardName(m.card)}</T>
+            {!!m.card.title && <T kind="small" color="#494756">{m.card.title}</T>}{!!fullName(m.card) && !!m.card.company && <T kind="small" color="#494756">{m.card.company}</T>}
+            <T kind="small" color={c.accent} style={{ marginTop: 6 }}>{m.waiting ? t.waiting : m.id ? t.online : t.onPhone}</T>
           </View>
         </Pressable>
       ))}

@@ -16,7 +16,7 @@ const config: ExpoConfig = {
   version: '1.0.0',
   orientation: 'portrait',
   icon: './assets/icon.png',
-  userInterfaceStyle: 'automatic',
+  userInterfaceStyle: 'light',
   locales: { sq: './assets/sq.json' },
   ios: {
     supportsTablet: true, bundleIdentifier: APP_ID, config: { usesNonExemptEncryption: false },
@@ -25,7 +25,7 @@ const config: ExpoConfig = {
   android: {
     package: APP_ID,
     allowBackup: false, // the keys do not survive a move to another phone, the recovery codes do
-    adaptiveIcon: { backgroundColor: '#0F0E16', foregroundImage: './assets/android-icon-foreground.png' },
+    adaptiveIcon: { backgroundColor: '#EEEAFB', foregroundImage: './assets/android-icon-foreground.png' },
     blockedPermissions: ['android.permission.RECORD_AUDIO', 'android.permission.WRITE_CONTACTS', 'android.permission.READ_EXTERNAL_STORAGE', 'android.permission.WRITE_EXTERNAL_STORAGE', 'android.permission.SYSTEM_ALERT_WINDOW'],
   },
   web: { favicon: './assets/favicon.png', output: 'single' },

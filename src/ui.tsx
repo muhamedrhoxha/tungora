@@ -1,13 +1,13 @@
 import { ReactNode, useMemo } from 'react';
-import { ActivityIndicator, KeyboardAvoidingView, Modal, Platform, Pressable, ScrollView, Text, TextInput, TextInputProps, TextProps, useColorScheme, View } from 'react-native';
+import { ActivityIndicator, KeyboardAvoidingView, Modal, Platform, Pressable, ScrollView, Text, TextInput, TextInputProps, TextProps, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import Svg, { Path, Rect } from 'react-native-svg';
 import { qr } from './qr';
 import { useT } from './strings';
 
+/** The app is always light, also when the phone is dark. app.config.ts says the same to the phone. */
 const light = { page: '#FFFFFF', ink: '#0D1B21', muted: '#586770', accent: '#6748C9', soft: '#EEEAFB', line: '#D9D6E4', danger: '#B3261E' };
-const dark: typeof light = { page: '#0F0E16', ink: '#F4F4F5', muted: '#A9A9B4', accent: '#B4A0F5', soft: '#231A47', line: '#3A3650', danger: '#FF9C8F' };
-export const useTheme = () => (useColorScheme() === 'dark' ? dark : light);
+export const useTheme = () => light;
 
 const sizes = { h1: [28, 34, '700'], h2: [19, 26, '700'], body: [17, 25, '400'], small: [15, 21, '400'] } as const;
 export function T({ kind = 'body', muted, color, style, ...p }: TextProps & { kind?: keyof typeof sizes; muted?: boolean; color?: string }) {
@@ -95,7 +95,7 @@ export function Sheet({ title, onClose, children }: { title: string; onClose: ()
   const c = useTheme();
   return (
     <Modal visible transparent animationType="fade" onRequestClose={onClose}>
-      <View style={{ flex: 1, justifyContent: 'flex-end', backgroundColor: 'rgba(5,4,12,0.6)' }}>
+      <View style={{ flex: 1, justifyContent: 'flex-end', backgroundColor: 'rgba(76,58,140,0.35)' }}>
         <SafeAreaView edges={['bottom']} accessibilityViewIsModal style={{ maxHeight: '92%', width: '100%', maxWidth: 560, alignSelf: 'center', backgroundColor: c.page, borderTopLeftRadius: 22, borderTopRightRadius: 22 }}>
           <ScrollView contentContainerStyle={{ padding: 22, gap: 14 }}><T kind="h2">{title}</T>{children}</ScrollView>
         </SafeAreaView>
