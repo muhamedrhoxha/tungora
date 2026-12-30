@@ -14,7 +14,7 @@ const en = {
   scanTitle: 'Hold the QR code in the frame', scanNot: 'This code does not hold a contact.',
 
   aiTitle: 'May Google’s AI read this?', aiText: `To fill in the card, ${NAME} sends the photo, text or web page through our server to Google’s Gemini. It is used only to read the details. We do not store it, and Google does not use it to improve its products.`,
-  aiText2: 'Send only your own details, or those of people who agreed. You can change your mind in the settings.', aiYes: 'Allow, I am 18 or older', aiNo: 'Not now', aiSetting: 'Google’s AI may fill in cards', aiSettingHelp: 'Needed for photos, websites and pasted text. We ask again when it is off.',
+  aiText2: 'Send only professional contact details: your own, or those of people who agreed. You can change your mind in the settings.', aiYes: 'Allow, I am 18 or older', aiNo: 'Not now', aiSetting: 'Google’s AI may fill in cards', aiSettingHelp: 'Needed for photos, websites and pasted text. We ask again when it is off.',
 
   editTitle: 'Your card', check: 'Please check every field. A computer read these details and can be wrong.',
   firstName: 'First name', lastName: 'Last name', title: 'Job title', company: 'Company', line: 'What you do, in one line', phone: 'Phone', phone2: 'Second phone', whatsapp: 'WhatsApp number', email: 'Email', website: 'Website', street: 'Street and number', city: 'Postcode and city', country: 'Country',
@@ -47,7 +47,7 @@ const sq: Texts = {
   scanTitle: 'Mbajeni kodin QR brenda kornizës', scanNot: 'Ky kod nuk përmban kontakt.',
 
   aiTitle: 'A mund ta lexojë AI e Google-it?', aiText: `Për ta plotësuar kartelën, ${NAME} e dërgon fotografinë, tekstin ose faqen web përmes serverit tonë te Gemini i Google-it. Përdoret vetëm për të lexuar të dhënat. Ne nuk e ruajmë, dhe Google nuk e përdor për t’i përmirësuar produktet e veta.`,
-  aiText2: 'Dërgoni vetëm të dhënat tuaja, ose të njerëzve që kanë dhënë pëlqimin. Mund ta ndryshoni mendimin te cilësimet.', aiYes: 'Lejo, jam 18 vjeç ose më i madh', aiNo: 'Jo tani', aiSetting: 'AI e Google-it mund t’i plotësojë kartelat', aiSettingHelp: 'Nevojitet për fotografi, faqe web dhe tekst të ngjitur. Kur është e fikur, pyesim përsëri.',
+  aiText2: 'Dërgoni vetëm të dhëna profesionale të kontaktit: tuajat, ose të njerëzve që kanë dhënë pëlqimin. Mund ta ndryshoni mendimin te cilësimet.', aiYes: 'Lejo, jam 18 vjeç ose më i madh', aiNo: 'Jo tani', aiSetting: 'AI e Google-it mund t’i plotësojë kartelat', aiSettingHelp: 'Nevojitet për fotografi, faqe web dhe tekst të ngjitur. Kur është e fikur, pyesim përsëri.',
 
   editTitle: 'Kartela juaj', check: 'Ju lutemi kontrolloni çdo fushë. Këto të dhëna i lexoi një kompjuter dhe mund të ketë gabime.',
   firstName: 'Emri', lastName: 'Mbiemri', title: 'Pozita', company: 'Kompania', line: 'Me çfarë merreni, në një rresht', phone: 'Telefoni', phone2: 'Telefoni i dytë', whatsapp: 'Numri i WhatsApp-it', email: 'Email', website: 'Faqja web', street: 'Rruga dhe numri', city: 'Kodi postar dhe qyteti', country: 'Shteti',
