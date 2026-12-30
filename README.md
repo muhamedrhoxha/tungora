@@ -28,6 +28,10 @@ To look at the screens in a browser: `npm run web`. The app talks to our server;
 
 ## Licence
 
-The source is available under the [PolyForm Noncommercial License 1.0.0](LICENSE.md): you may read, change and share it for any noncommercial purpose. It is not open source in the strict sense, because commercial use of the code needs our permission. Using the app itself for your business is free and allowed.
+Tungora is open source under the [Apache License 2.0](LICENSE). You may use, change and share the code, also commercially, under the terms of the licence. See also [NOTICE](NOTICE).
 
-The names "Smart Extract" and that of the app, their logos and the app icon are not part of the licence. If you publish a changed version, give it your own name and icon, and your own server.
+The licence does not cover the names "Tungora" and "Smart Extract", their logos or the app icon. If you publish your own version, please give it:
+
+- another name and icon (`src/name.json`, `assets/`),
+- another app id (`APP_ID` in `app.config.ts`),
+- your own server (`EXPO_PUBLIC_SERVER`), not ours. The code of our server is not part of this repository.

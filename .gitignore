@@ -12,4 +12,6 @@ ios/
 *.p8
 *.p12
 *.keystore
+credentials.json
+credentials/
 /local/

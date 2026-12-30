@@ -32,7 +32,7 @@ const en = {
 
   language: 'Language', codes: 'Recovery codes', codesHelp: 'With this code you can change or delete a published card from another phone. Keep it like a password: whoever has it controls the card.', isOnline: 'Your card is online', keepCode: 'Keep this recovery code in a safe place, like a password. You need it to change or delete the card from a new phone. It is also in the settings.', codesNone: 'Published cards show their recovery code here.', copy: 'Copy', copied: 'Copied',
   restore: 'Get a card back', restoreLabel: 'Recovery code', restoreDo: 'Get it back', restoreBad: 'No card was found for this code.', restoreHave: 'This card is already on this phone.',
-  about: 'About', source: 'The source code is free for personal and other noncommercial use.', sourceOpen: 'See the source code', business: 'Need software or a website?',
+  about: 'About', source: 'The source code is open source under the Apache License 2.0.', sourceOpen: 'See the source code', business: 'Need software or a website?',
 };
 export type Texts = typeof en;
 const sq: Texts = {
@@ -65,7 +65,7 @@ const sq: Texts = {
 
   language: 'Gjuha', codes: 'Kodet e rikuperimit', codesHelp: 'Me këtë kod mund ta ndryshoni ose ta fshini një kartelë të publikuar nga një telefon tjetër. Ruajeni si fjalëkalim: kush e ka, e kontrollon kartelën.', isOnline: 'Kartela juaj është në internet', keepCode: 'Ruajeni këtë kod rikuperimi në vend të sigurt, si një fjalëkalim. Ju duhet për ta ndryshuar ose fshirë kartelën nga një telefon i ri. E gjeni edhe te cilësimet.', codesNone: 'Kartelat e publikuara e tregojnë këtu kodin e rikuperimit.', copy: 'Kopjo', copied: 'U kopjua',
   restore: 'Rikthe një kartelë', restoreLabel: 'Kodi i rikuperimit', restoreDo: 'Riktheje', restoreBad: 'Nuk u gjet asnjë kartelë për këtë kod.', restoreHave: 'Kjo kartelë është tashmë në këtë telefon.',
-  about: 'Rreth aplikacionit', source: 'Kodi burimor është falas për përdorim personal dhe jokomercial.', sourceOpen: 'Shihni kodin burimor', business: 'Ju duhet softuer ose faqe web?',
+  about: 'Rreth aplikacionit', source: 'Kodi burimor është i hapur, nën licencën Apache 2.0.', sourceOpen: 'Shihni kodin burimor', business: 'Ju duhet softuer ose faqe web?',
 };
 export type Lang = 'en' | 'sq';
 export const texts: Record<Lang, Texts> = { en, sq };
