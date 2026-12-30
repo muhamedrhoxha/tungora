@@ -1,0 +1,8 @@
+{
+  "ios": {
+    "NSCameraUsageDescription": "Fotografoni një kartelë biznesi ose skanoni kodin QR të një kontakti.",
+    "NSPhotoLibraryUsageDescription": "Zgjidhni një fotografi për kartelën tuaj.",
+    "NSContactsUsageDescription": "Plotësoni kartelën nga një kontakt që e zgjidhni ju.",
+    "NFCReaderUsageDescription": "Shkruani adresën e kartelës suaj në një etiketë NFC."
+  }
+}
