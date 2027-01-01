@@ -7,7 +7,9 @@ import { SERVER } from './brand';
 import { cardName, fullName } from './card';
 import { offlineContact } from './form';
 import { NfcResult, stopTag, writeTag } from './nfc';
+import { forgetPdfs, sharePdf } from './pdf';
 import { store } from './phone';
+import { fileName, printHtml } from './print';
 import { MyCard, showKey } from './store';
 import { useT } from './strings';
 import { Button, Check, Code, Notice, Screen, Sheet, T, Tabs } from './ui';
@@ -21,7 +23,7 @@ export async function sync(c: MyCard): Promise<MyCard> {
 export function Show({ mine, onBack, onEdit, onChange, onGone }: { mine: MyCard; onBack: () => void; onEdit: () => void; onChange: (c: MyCard) => void; onGone: () => void }) {
   const { t, lang, error } = useT(), { card, id } = mine, url = pageOf(id);
   const [tab, setTab] = useState<'on' | 'off'>(id ? 'on' : 'off');
-  const [open, setOpen] = useState<'publish' | 'code' | 'delete' | 'nfc' | null>(null), [own, setOwn] = useState(false), [terms, setTerms] = useState(false);
+  const [open, setOpen] = useState<'publish' | 'code' | 'delete' | 'nfc' | 'pdf' | null>(null), [tagged, setTagged] = useState(true), [own, setOwn] = useState(false), [terms, setTerms] = useState(false);
   const [busy, setBusy] = useState(false), [wrong, setWrong] = useState(''), [tag, setTag] = useState<NfcResult | null>(null), [copied, setCopied] = useState(false), [code, setCode] = useState('');
 
   const run = async (job: () => Promise<void>) => { setBusy(true); setWrong(''); try { await job(); } catch (e) { setWrong(error(e)); } finally { setBusy(false); } };
@@ -51,7 +53,7 @@ export function Show({ mine, onBack, onEdit, onChange, onGone }: { mine: MyCard;
         ? <><Code text={url} label={`QR: ${url}`} /><T kind="small" muted style={{ textAlign: 'center' }}>{t.codeOnlineHelp}</T></>
         : <><Code text={offlineContact(card)} label={`QR: ${cardName(card)}`} /><T kind="small" muted style={{ textAlign: 'center' }}>{t.codeOfflineHelp}</T></>}
       {!open && <Notice text={wrong} bad />}
-      {id ? <><Button label={copied ? t.copied : t.share} onPress={share} /><Button kind="soft" label={t.nfc} onPress={nfc} /><Button kind="soft" label={t.open} onPress={() => Linking.openURL(url)} /></>
+      {id ? <><Button label={copied ? t.copied : t.share} onPress={share} /><Button kind="soft" label={t.nfc} onPress={nfc} /><Button kind="soft" label={t.pdf} onPress={() => { setWrong(''); setOpen('pdf'); }} /><Button kind="soft" label={t.open} onPress={() => Linking.openURL(url)} /></>
         : <><T>{t.publishHelp}</T><Button label={t.publish} onPress={() => { setOwn(false); setTerms(false); setOpen('publish'); }} /></>}
       <Button kind="soft" label={t.edit} onPress={onEdit} /><Button kind="danger" label={t.del} onPress={() => setOpen('delete')} />
 
@@ -68,7 +70,12 @@ export function Show({ mine, onBack, onEdit, onChange, onGone }: { mine: MyCard;
       </Sheet>}
       {open === 'delete' && <Sheet title={t.delTitle} onClose={close}>
         <T>{t.delText}</T>{!!id && <T>{t.delOnline}</T>}<Notice text={wrong} bad />
-        <Button kind="danger" label={t.delYes} busy={busy} onPress={() => run(async () => { if (id) await unpublish(await store.key(mine.uid)); await store.remove(mine.uid); onGone(); })} /><Button label={t.cancel} onPress={close} />
+        <Button kind="danger" label={t.delYes} busy={busy} onPress={() => run(async () => { if (id) await unpublish(await store.key(mine.uid)); await store.remove(mine.uid); forgetPdfs(); onGone(); })} /><Button label={t.cancel} onPress={close} />
+      </Sheet>}
+      {open === 'pdf' && <Sheet title={t.pdf} onClose={close}>
+        <T>{t.pdfText}</T><T>{t.pdfWhat}</T>
+        <Check label={t.pdfTag} on={tagged} onPress={() => setTagged(!tagged)} /><Notice text={wrong} bad />
+        <Button label={t.pdfDo} busy={busy} onPress={() => run(() => sharePdf(printHtml(card, mine.photo, url, { scan: t.pdfScan, ...(tagged && { tag: t.pdfHold }) }), fileName(card), t.pdf))} /><Button kind="plain" label={t.close} onPress={close} />
       </Sheet>}
       {open === 'nfc' && <Sheet title={t.nfc} onClose={close}>
         {tag && tag !== 'cancelled' ? <Notice text={tagText[tag]} bad={tag !== 'done'} /> : <><T>{t.nfcHold}</T><T muted>{where}</T></>}

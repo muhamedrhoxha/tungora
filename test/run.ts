@@ -2,6 +2,7 @@
 import assert from 'node:assert/strict';
 import { cleanCard, emptyCard } from '../src/card';
 import { finish, offlineContact } from '../src/form';
+import { fileName, printHtml } from '../src/print';
 import { qr } from '../src/qr';
 import { cardStore, Files, newKey, readKey, showKey } from '../src/store';
 import { AppError, errorText, texts } from '../src/strings';
@@ -36,6 +37,13 @@ const memory = (m = new Map<string, string>()): Files & { m: Map<string, string>
   assert.match(offlineContact(cleanCard({ firstName: 'Ana', company: 'Y', website: 'x.co', phone: '+38344111222' })), /FN:Ana\r\n[^]*x\.co/);
   const long = (n: number) => 'Ë'.repeat(n);
   assert.ok(qr(offlineContact(cleanCard({ firstName: long(60), lastName: long(60), title: long(100), company: long(100), phone: '+123456789012345', email: 'a'.repeat(100) + '@abc.example', website: 'a.example/' + 'x'.repeat(280) }))).size <= 97);
+
+  // the printed card: nothing that changes, nothing that breaks the page, always two pages
+  const paper = printHtml(cleanCard({ firstName: 'Ana', lastName: '<b>&', title: 'Chef', company: 'Y', website: 'https://www.x.co/', phone: '+38344111222', phone2: '+38344111333', whatsapp: '+38344111444', email: 'ana@y.example', street: 'Main 1', city: 'Prishtina', country: 'Kosovo', links: [{ label: 'L', url: 'l.example/a' }] }), 'AAAA', 'https://a.example/abc', { scan: 'Scan' });
+  for (const no of ['44111', 'ana@', 'Main', 'Prishtina', 'Kosovo', 'l.example', '<b>', 'undefined', 'NaN']) assert.ok(!paper.includes(no), no);
+  for (const yes of ['Ana', '&#60;b&#62;&#38;', 'Chef', '>x.co<', 'base64,AAAA']) assert.ok(paper.includes(yes), yes);
+  assert.equal(paper.split('<svg').length, 3);
+  assert.equal(fileName(cleanCard({ firstName: 'Ana/..', lastName: 'Çela' })), 'Ana-Çela.pdf'); assert.equal(fileName(cleanCard({ company: '…' })), 'card.pdf');
 
   // both languages say everything
   assert.deepEqual(Object.keys(texts.sq), Object.keys(texts.en));
