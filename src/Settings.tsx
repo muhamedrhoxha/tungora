@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Linking, View } from 'react-native';
 import * as Clipboard from 'expo-clipboard';
+import { version } from '../package.json';
 import { fetchCard } from './api';
 import { COMPANY_SITE, NAME, SERVER, SOURCE } from './brand';
 import { cardName } from './card';
@@ -39,7 +40,7 @@ export function Settings({ cards, onBack, onLang, onRestored }: { cards: MyCard[
       <T kind="h2">{t.restore}</T>
       <Field label={t.restoreLabel} value={typed} onChangeText={setTyped} autoCapitalize="characters" autoCorrect={false} autoComplete="off" maxLength={80} placeholder="XXXX-XXXX-…" />
       <Notice text={wrong} bad /><Button kind="soft" label={t.restoreDo} busy={busy} disabled={!typed.trim()} onPress={restore} />
-      <T kind="h2">{t.about}</T><T>{NAME} 1.0.0. {t.free}.</T><T muted>{t.source}</T>
+      <T kind="h2">{t.about}</T><T>{NAME} {version}. {t.free}.</T><T muted>{t.source}</T>
       <Button kind="soft" label={t.business} onPress={() => Linking.openURL(COMPANY_SITE)} />
       <Button kind="plain" label={t.sourceOpen} onPress={() => Linking.openURL(SOURCE)} /><Button kind="plain" label={t.privacy} onPress={() => Linking.openURL(`${SERVER}/privacy?lang=${lang}`)} /><Button kind="plain" label={t.terms} onPress={() => Linking.openURL(`${SERVER}/terms?lang=${lang}`)} />
     </Screen>

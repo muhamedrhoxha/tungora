@@ -5,6 +5,7 @@ An app for Android and iPhone. Make a business card, and people save your contac
 - **Fill it in** from a photo of a paper card, a website, pasted text, a contact QR code or a contact on the phone, or by hand.
 - **Private first.** Cards stay on the phone until you tap Publish. No account, no ads, no trackers. The app asks before anything goes to Google's Gemini.
 - **Two codes.** One opens the published card and stays valid when details change. The other holds the contact itself and works without internet.
+- **PDF for printing.** A two-sided business card for a print shop, made on the phone. Phone numbers and email stay off the paper; the code opens the current ones.
 - English and Albanian.
 
 ## Run it
@@ -24,7 +25,7 @@ To look at the screens in a browser: `npm run web`. The app talks to our server;
 
 ## Where things are
 
-`src/name.json` name · `src/brand.ts` server address · `src/strings.ts` all texts · `src/store.ts` cards on the phone · `src/api.ts` everything that is ever sent · `src/card.ts` and `src/vcard.ts` rules shared with the server.
+`src/name.json` name · `src/brand.ts` server address · `src/strings.ts` all texts · `src/store.ts` cards on the phone · `src/api.ts` everything that is ever sent · `src/print.ts` the printed card · `src/card.ts` and `src/vcard.ts` rules shared with the server.
 
 ## Licence
 

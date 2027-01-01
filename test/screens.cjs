@@ -35,6 +35,11 @@ const OUT = process.argv[2], PAPER = process.argv[3], APP = process.env.APP ?? '
   await tap('Edit'); await p.getByLabel('Last name').fill('X'); await tap('Back'); await p.getByText('Leave without saving?').waitFor(); await tap('Leave');
   await tap('Write an NFC tag'); await p.getByText('This phone cannot write NFC tags.').waitFor(); await tap('Close');
 
+  // the PDF for printing holds no phone number or email
+  await tap('PDF for printing'); await shot('7b-pdf'); await tap('Make the PDF'); await p.locator('#print').waitFor({ state: 'attached' });
+  const paper = await p.locator('#print').getAttribute('srcdoc'); assert.match(paper, /Hold your phone/); assert.ok(!/44000111|arta@/.test(paper));
+  await p.getByRole('checkbox').click(); await tap('Make the PDF'); await p.waitForFunction(() => !/Hold your phone/.test(document.getElementById('print')?.srcdoc ?? 'Hold your phone')); await tap('Close');
+
   // from text and from a picture, after asking
   if (PAPER) {
     await tap('Back'); await tap('Make a card'); await tap('Paste text'); await p.getByRole('textbox').fill('Liri Krasniqi\nArkitekte\nStudio Guri\n+383 49 222 333\nliri@studioguri.example');
